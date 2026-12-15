@@ -190,7 +190,7 @@ def render(city, ev, venue_tbd=False):
         return (
             '<div class="city" data-city="%s">' % city,
             resting,
-            '<div class="when"><strong>Next date TBA</strong><br>Followers hear first when it lands on Luma</div>\n'
+            '<div class="when"><strong>Next date TBA</strong><br>2027 dates will be posted shortly</div>\n'
             '        <div class="acts">\n'
             '          <a class="btn btn-ghost btn-sm" href="%s" target="_blank" rel="noopener">Follow on Luma →</a>\n'
             '        </div>' % CALENDAR,
