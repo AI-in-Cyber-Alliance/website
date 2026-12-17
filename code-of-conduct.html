@@ -29,7 +29,7 @@
   --bg:var(--charcoal);
   --ink:var(--offwhite);
   --ink-2:rgba(239,239,239,.72);
-  --ink-3:rgba(239,239,239,.52);
+  --ink-3:rgba(239,239,239,.60);
   --card:#343233;
   --line:rgba(239,239,239,.14);
   --line-2:rgba(239,239,239,.26);
@@ -42,6 +42,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);-webkit-font-smoothing:antialiased}
 ::selection{background:var(--magenta);color:var(--charcoal)}
 a{color:inherit}
@@ -65,6 +66,7 @@ h1{font-family:var(--font-display);font-weight:600;font-size:52px;line-height:1.
 .btn-sm{padding:9px 18px;font-weight:500;font-size:14px;border-radius:8px}
 .btn-primary{background:var(--blue);color:var(--charcoal)}
 .btn-primary:hover{box-shadow:0 6px 22px -6px rgba(237,88,245,.62)}
+.nav-links a.btn-primary,.nav-links a.btn-primary:hover{color:var(--charcoal)}
 
 /* ---- doc header ---- */
 .doc-hero{background:#232122;border-bottom:1px solid var(--line)}
@@ -96,13 +98,13 @@ h1{font-family:var(--font-display);font-weight:600;font-size:52px;line-height:1.
 .list-dont li::before{content:"\2715";color:var(--magenta)} /* ✕ magenta emphasis */
 
 /* the short-version highlight */
-.callout{display:flex;gap:16px;align-items:flex-start;padding:26px 28px;background:var(--card);border:1px solid var(--line);border-radius:14px;border-left:3px solid var(--pink)}   /* pink accent */
+.callout{display:flex;gap:16px;align-items:flex-start;padding:26px 28px;background:var(--card);border:1px solid rgba(234,164,164,.55);border-radius:14px}   /* pink accent */
 .callout .q{font-family:var(--font-display);font-size:32px;line-height:1;color:var(--pink);flex:0 0 auto;margin-top:-2px}
 .callout p{margin:0;font-size:18px;line-height:1.6;color:var(--ink)}
 
 /* card wrapper for the "unacceptable" list */
 .panel{padding:24px 26px;background:var(--card);border:1px solid var(--line);border-radius:14px}
-.panel.no{border-left:3px solid var(--magenta)}   /* magenta caution accent */
+.panel.no{border-color:rgba(237,88,245,.5)}   /* magenta caution accent */
 .panel ul li:last-child{margin-bottom:0}
 
 .updated{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-family:var(--font-mono);font-size:12.5px;color:var(--ink-3)}
@@ -122,7 +124,9 @@ h1{font-family:var(--font-display);font-weight:600;font-size:52px;line-height:1.
 @media (max-width:860px){
   h1{font-size:38px}
   .doc h2{font-size:23px}
-  .nav-links{gap:16px;font-size:13px}
+  .nav-links{gap:14px;font-size:13px;flex-wrap:wrap;justify-content:flex-end;row-gap:6px}   /* same as index.html */
+  .nav-links a{white-space:nowrap}
+  .nav-inner{flex-wrap:wrap;row-gap:10px}
   .doc-hero .wrap{padding-top:40px;padding-bottom:40px}
   .doc{padding-top:44px;padding-bottom:56px}
 }
@@ -141,8 +145,8 @@ h1{font-family:var(--font-display);font-weight:600;font-size:52px;line-height:1.
       <a href="index.html#what">About</a>
       <a href="index.html#format">Format</a>
       <a href="index.html#members">Members</a>
-      <a href="index.html#talks">Talks</a>
-      <a class="btn btn-sm btn-primary" href="https://forms.gle/Mjvq269JVTRWcZjv8" target="_blank" rel="noopener">Propose a talk</a>
+      <a href="https://forms.gle/Mjvq269JVTRWcZjv8" target="_blank" rel="noopener">Propose a talk</a>
+      <a class="btn btn-sm btn-primary" href="index.html#meetups">Find a meet-up</a>
     </nav>
   </div>
 </header>
@@ -236,9 +240,9 @@ h1{font-family:var(--font-display);font-weight:600;font-size:52px;line-height:1.
 
     <section id="reporting">
       <h2>Reporting</h2>
-      <p>If you experience or witness unacceptable behavior, contact the organizers through
-      our <a href="https://www.linkedin.com/groups/17875019/">LinkedIn group</a>. Reports
-      are handled with discretion. Organizers may take any action they deem appropriate, up
+      <p>If you experience or witness unacceptable behavior, email the organizers privately at
+      <a href="mailto:community@deeptempo.ai">community@deeptempo.ai</a>. You don't need to
+      post anything publicly. Reports are handled with discretion. Organizers may take any action they deem appropriate, up
       to and including removal from an event and future events.</p>
     </section>
 
@@ -261,11 +265,12 @@ h1{font-family:var(--font-display);font-weight:600;font-size:52px;line-height:1.
       <span><span class="sep">·</span> community-led &amp; open source</span>
     </div>
     <nav>
-      <a href="https://github.com/AI-in-Cyber-Alliance">GitHub</a>
+      <a href="https://github.com/AI-in-Cyber-Alliance" target="_blank" rel="noopener">GitHub</a>
       <a href="code-of-conduct.html">Code of Conduct</a>
-      <a href="https://luma.com/calendar/cal-PWZSiCpJoPE914l">Calendar</a>
-      <a href="https://www.linkedin.com/groups/17875019/">LinkedIn</a>
+      <a href="https://luma.com/aicyberalliance?utm_source=website" target="_blank" rel="noopener">Calendar</a>
+      <a href="https://www.linkedin.com/groups/17875019/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://www.youtube.com/@AICyberAlliance" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfZF3G4AfSoCuAK0vVwZnNinjJtrq1DSPBQqOhtVkXWKuuRHA/viewform" target="_blank" rel="noopener">Contact us</a>
     </nav>
   </div>
 </footer>

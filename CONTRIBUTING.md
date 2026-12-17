@@ -77,7 +77,7 @@ A maintainer reviews, requests changes if needed, and merges. The live site upda
 | Add a contact / host form link | `index.html` — the `EDIT:` comments |
 | Publish a meet-up for registration | `index.html` — the city's card in `#meetups`: switch to the `Registration open` template, set date, Luma URL and `data-luma-event-id` |
 | Add a new city | `index.html` — `TEMPLATE: city` in `#meetups`; keep "Your city" last |
-| Add a past talk | `index.html` — `TEMPLATE: talk`, set the YouTube `href` |
+| Add a past talk | `index.html` — `TEMPLATE: talk`, set the YouTube `href`. For the first one, also remove `hidden` from the Talks section and restore its nav links |
 | Add a member or host | `index.html` — `TEMPLATE: member` / `TEMPLATE: host`, logo in `assets/` |
 | Change a brand color | `index.html` — `--blue`, `--pink`, `--magenta` in `:root` |
 

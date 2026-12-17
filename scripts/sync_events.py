@@ -111,18 +111,19 @@ def match_city(ev):
 
 
 def next_events(events, now):
-    """Earliest upcoming event per city."""
-    best = {}
+    """Earliest upcoming event per city, plus upcoming events no city claimed."""
+    best, unmatched = {}, []
     for ev in events:
         start = to_dt(ev["DTSTART"])
         if start < now:
             continue
         city = match_city(ev)
         if not city:
+            unmatched.append(ev)
             continue
         if city not in best or start < to_dt(best[city]["DTSTART"]):
             best[city] = ev
-    return best
+    return best, unmatched
 
 
 # The trailing line inside <div class="when">. Cards that aren't a standard two-or-three
@@ -142,9 +143,13 @@ def local_start(ev, city):
     return to_dt(ev["DTSTART"]).astimezone(city_zone(ev, city))
 
 
-def when_line(ev, city=None):
+def event_end(ev):
     start = to_dt(ev["DTSTART"])
-    end = to_dt(ev["DTEND"]) if "DTEND" in ev else start + timedelta(hours=2)
+    return to_dt(ev["DTEND"]) if "DTEND" in ev else start + timedelta(hours=2)
+
+
+def when_line(ev, city=None):
+    start, end = to_dt(ev["DTSTART"]), event_end(ev)
     local = city_zone(ev, city)
     start, end = start.astimezone(local), end.astimezone(local)
 
@@ -176,7 +181,14 @@ def event_id(ev):
     return m.group(0) if m else None
 
 
-def render(city, ev, venue_tbd=False):
+# The second line of a resting card's date block. It lives once, on the grid
+# (<div class="cities" data-resting-note="...">), so the page's own ended-event
+# script and this sync write the same words. Edit it there, not here.
+RESTING_NOTE = re.compile(r'<div class="cities"[^>]*\bdata-resting-note="([^"]*)"')
+FALLBACK_NOTE = "Next dates are announced on Luma first"
+
+
+def render(city, ev, venue_tbd=False, note=FALLBACK_NOTE):
     """Return (opening_tag, status_span, tail) for a card.
 
     With no upcoming event the card falls back to its resting state, which depends on
@@ -190,15 +202,17 @@ def render(city, ev, venue_tbd=False):
         return (
             '<div class="city" data-city="%s">' % city,
             resting,
-            '<div class="when"><strong>Next date TBA</strong><br>2027 dates will be posted shortly</div>\n'
+            '<div class="when"><strong>Next date TBA</strong>%s</div>\n'
             '        <div class="acts">\n'
             '          <a class="btn btn-ghost btn-sm" href="%s" target="_blank" rel="noopener">Follow on Luma →</a>\n'
-            '        </div>' % CALENDAR,
+            '        </div>' % ("<br>" + note if note else "", CALENDAR),
         )
     url, eid = event_url(ev), event_id(ev)
+    # data-ends lets the page retire the card by itself once the event is over (see index.html).
+    ends = event_end(ev).astimezone(city_zone(ev, city)).isoformat(timespec="seconds")
     attrs = ' data-luma-action="checkout" data-luma-event-id="%s" data-luma-utm-source="website"' % eid if eid else ""
     return (
-        '<div class="city live" data-city="%s">' % city,
+        '<div class="city live" data-city="%s" data-ends="%s">' % (city, ends),
         '<span class="status open"><span class="dot"></span>Registration open</span>',
         '<div class="when">%s</div>\n'
         '        <div class="acts">\n'
@@ -209,7 +223,7 @@ def render(city, ev, venue_tbd=False):
 
 
 CARD = re.compile(
-    r'(<div class="city[^"]*" data-city="(?P<city>[^"]+)">)\s*\n'
+    r'(<div class="city[^"]*" data-city="(?P<city>[^"]+)"[^>]*>)\s*\n'
     r'\s*(?P<status><span class="status[^>]*>.*?</span>)\s*\n'
     r'(?P<middle>.*?)'
     r'(?P<tail><div class="when">.*?</div>\s*\n\s*<div class="acts">.*?</div>)\s*\n\s*</div>',
@@ -236,19 +250,27 @@ def keep_blurb(old_tail, new_tail):
 
 
 def apply(html, upcoming):
-    changed = []
+    """Rewrite the cards. Returns (html, cities changed, cities that have a card)."""
+    changed, seen = [], []
+    found = RESTING_NOTE.search(html)
+    if found:
+        note = found.group(1)
+    else:
+        note = FALLBACK_NOTE
+        print("WARNING: no data-resting-note on <div class=\"cities\">; resting cards say %r." % note)
 
     def sub(m):
         city = m.group("city")
+        seen.append(city)
         middle = m.group("middle").rstrip()
-        opening, status, tail = render(city, upcoming.get(city), venue_tbd='class="tbd"' in middle)
+        opening, status, tail = render(city, upcoming.get(city), venue_tbd='class="tbd"' in middle, note=note)
         tail = keep_blurb(m.group("tail"), tail)
         new = "%s\n        %s\n%s\n        %s\n      </div>" % (opening, status, middle, tail)
         if new != m.group(0):
             changed.append(city)
         return new
 
-    return CARD.sub(sub, html), changed
+    return CARD.sub(sub, html), changed, seen
 
 
 def main():
@@ -261,12 +283,20 @@ def main():
     if not events:
         print("No events found in the feed; leaving index.html alone.", file=sys.stderr)
         return 0
-    upcoming = next_events(events, datetime.now(ZoneInfo("UTC")))
+    upcoming, unmatched = next_events(events, datetime.now(ZoneInfo("UTC")))
     html = open(PAGE, encoding="utf-8").read()
-    new, changed = apply(html, upcoming)
+    new, changed, seen = apply(html, upcoming)
 
     listed = ", ".join("%s → %s" % (c, local_start(e, c).strftime("%b %d")) for c, e in sorted(upcoming.items()))
     print("Upcoming on Luma: %s" % (listed or "none"))
+    # Events the cards can't show. They still appear in the Luma embed, but nobody would
+    # otherwise notice that a city's card never flips to "Registration open".
+    for ev in unmatched:
+        print("WARNING: no city matches %r (%s, %s). Add its words to CITY_TOKENS and CITY_TZ."
+              % (ev.get("SUMMARY", "untitled"), ev.get("LOCATION", "no location"),
+                 to_dt(ev["DTSTART"]).strftime("%b %d")))
+    for city in sorted(set(upcoming) - set(seen)):
+        print("WARNING: %s has an upcoming event but no card in index.html. Add one from the city templates." % city)
     if not changed:
         print("Cards already match the calendar.")
         return 0

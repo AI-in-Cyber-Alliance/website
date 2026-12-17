@@ -5,6 +5,7 @@
   2. Every local href/src (assets/, #anchors, .html) resolves.
   3. Images in assets/ stay under the size cap.
   4. Nothing left at href="#" outside a known EDIT: placeholder.
+  5. Every "Registration open" city card says when its event ends (data-ends).
 
 Run locally:  python3 scripts/check.py
 """
@@ -62,6 +63,24 @@ for page in PAGES:
         target = ref.split("#")[0].split("?")[0]
         if not os.path.exists(os.path.join(ROOT, target)):
             errors.append(f"{page}:{line} local path not found: {ref}")
+
+# A live card without data-ends can never retire itself, so it would read
+# "Registration open" after the event until someone edits the page.
+from datetime import datetime
+page = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+live = re.sub(r"<!--.*?-->", "", page, flags=re.S)
+for m in re.finditer(r'<div class="city live"[^>]*>', live):
+    tag = m.group(0)
+    ends = re.search(r'data-ends="([^"]+)"', tag)
+    if not ends:
+        errors.append(f"index.html: live card without data-ends: {tag}")
+        continue
+    try:
+        naive = datetime.fromisoformat(ends.group(1)).tzinfo is None
+    except ValueError:
+        naive = True
+    if naive:
+        errors.append(f"index.html: data-ends is not an ISO date-time with offset: {ends.group(1)}")
 
 assets = os.path.join(ROOT, "assets")
 for f in sorted(os.listdir(assets)):
