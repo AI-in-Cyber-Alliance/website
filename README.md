@@ -90,6 +90,9 @@ Events are run on Luma. The site never stores registrations; it links out.
   - Matching is by keyword: `CITY_TOKENS` at the top of the script maps each card's
     `data-city` value to words that appear in the Luma event title or location. Add a token
     there when a new city's event titles do not contain the card's name.
+  - Only events whose title contains `AI Cyber Alliance` or `AI Security Night`
+    (`MEETUP_TITLES`) can fill a card. Other groups' events featured on the calendar are
+    listed as skipped in the run log.
   - The script only rewrites the status pill and the date/button block. Venue text, card
     order, and the rest of the page are left as written, so hand edits survive.
   - If the feed URL is wrong the script reports no events and changes nothing. Override it

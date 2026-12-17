@@ -102,6 +102,17 @@ def to_dt(raw):
     return datetime.strptime(value, "%Y%m%d").replace(tzinfo=ZoneInfo(tzid or "UTC"))
 
 
+# The calendar also features other groups' events (e.g. "Cyber Drinks Austin, with Stripe").
+# Only titles carrying one of these series names can fill a city card; the rest are
+# listed in the run log as skipped.
+MEETUP_TITLES = ["ai cyber alliance", "ai security night"]
+
+
+def is_meetup(ev):
+    title = ev.get("SUMMARY", "").lower()
+    return any(t in title for t in MEETUP_TITLES)
+
+
 def match_city(ev):
     hay = (ev.get("SUMMARY", "") + " " + ev.get("LOCATION", "")).lower()
     for city, tokens in CITY_TOKENS.items():
@@ -111,11 +122,15 @@ def match_city(ev):
 
 
 def next_events(events, now):
-    """Earliest upcoming event per city, plus upcoming events no city claimed."""
-    best, unmatched = {}, []
+    """Earliest upcoming meet-up per city, upcoming meet-ups no city claimed, and
+    upcoming events that aren't ours (featured on the calendar, never shown on a card)."""
+    best, unmatched, featured = {}, [], []
     for ev in events:
         start = to_dt(ev["DTSTART"])
         if start < now:
+            continue
+        if not is_meetup(ev):
+            featured.append(ev)
             continue
         city = match_city(ev)
         if not city:
@@ -123,7 +138,7 @@ def next_events(events, now):
             continue
         if city not in best or start < to_dt(best[city]["DTSTART"]):
             best[city] = ev
-    return best, unmatched
+    return best, unmatched, featured
 
 
 # The trailing line inside <div class="when">. Cards that aren't a standard two-or-three
@@ -270,7 +285,7 @@ def main():
     if not events:
         print("No events found in the feed; leaving index.html alone.", file=sys.stderr)
         return 0
-    upcoming, unmatched = next_events(events, datetime.now(ZoneInfo("UTC")))
+    upcoming, unmatched, featured = next_events(events, datetime.now(ZoneInfo("UTC")))
     html = open(PAGE, encoding="utf-8").read()
     new, changed, seen = apply(html, upcoming)
 
@@ -278,6 +293,9 @@ def main():
     print("Upcoming on Luma: %s" % (listed or "none"))
     # Events the cards can't show. They are still on the Luma calendar, but nobody would
     # otherwise notice that a city's card never flips to "Registration open".
+    for ev in featured:
+        print("Skipped (not an AI Cyber Alliance meet-up title): %r, %s"
+              % (ev.get("SUMMARY", "untitled"), to_dt(ev["DTSTART"]).strftime("%b %d")))
     for ev in unmatched:
         print("WARNING: no city matches %r (%s, %s). Add its words to CITY_TOKENS and CITY_TZ."
               % (ev.get("SUMMARY", "untitled"), ev.get("LOCATION", "no location"),
