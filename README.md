@@ -34,13 +34,13 @@ package manager. Open it in any browser to preview; serve the folder to host.
 | Section | `id` | Theme | What lives there |
 |---|---|---|---|
 | Hero | `#top` | dark | Headline, CTAs, event photo |
-| **Meet-ups** | `#meetups` | light | First-time facts, next-dates note, city cards, Luma follow, live calendar embed |
+| **Meet-ups** | `#meetups` | light | First-time facts, next-dates note (or a no-events statement), city cards, Luma follow |
 | Format | `#format` | dark | Talk format, cities, audience, topics |
 | About | `#what` | light | What the alliance is and isn't |
 | Members | `#members` | dark | Member organization logos |
 | Hosts | `#hosts` | light | Host logos |
 | Talks | `#talks` | dark | Past talk cards → YouTube. Hidden (`hidden` attribute) until the first recording is posted |
-| Get involved | `#start` | dark | Speak / Host / Join |
+| Get involved | `#start` | dark | For you (attend, speak) / For your organization (host, join) |
 
 Large sections alternate charcoal and off-white via `class="section light"`.
 
@@ -71,7 +71,7 @@ Events are run on Luma. The site never stores registrations; it links out.
 
 - **Follow the whole calendar:** `https://luma.com/aicyberalliance`. Luma's Follow
   notifies people of every event in every city. This is the primary CTA in the section.
-- **Calendar ID:** `cal-PWZSiCpJoPE914l` (used by the embed and the long-form URL
+- **Calendar ID:** `cal-PWZSiCpJoPE914l` (used by the sync script's iCal feed and the long-form URL
   `https://luma.com/calendar/cal-PWZSiCpJoPE914l`).
 - **One card per city.** Each card has a status pill and a button. Three states:
 
@@ -107,12 +107,12 @@ Events are run on Luma. The site never stores registrations; it links out.
   then the dashed **Your city** card last.
 - **Your city card:** lists candidate cities (New York, Charlotte, Dublin, Denver,
   South Bay, elsewhere) and links to the contact form. Edit the list as chapters launch.
-- **Live calendar embed:** the `<iframe>` at the bottom of the section is Luma's
-  calendar embed and updates itself as events are added. Confirm or refresh the `src`
-  from Luma → calendar → **Settings → Embed**. `?lt=light` matches the light section.
-  The iframe starts at 360px, roughly two events, and a bounded `message` listener at the
-  bottom of the file grows it if Luma posts a content height. With many events listed, raise
-  the CSS `height` on `.cal-embed iframe` rather than letting it scroll internally.
+- **Nothing open for registration:** when no card is `city live` (including after the
+  page retires an ended event), CSS (`:has`) swaps the next-dates note for a single
+  "No meet-up is open for registration right now" statement and tightens the cards into a
+  compact row. No markup change is needed; it follows the cards.
+- **All events link:** a plain "See every upcoming event on Luma" link sits under the grid.
+  The cards are synced from the same calendar, so there is no embedded calendar to maintain.
 
 ### Everything else
 
