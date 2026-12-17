@@ -33,10 +33,10 @@ package manager. Open it in any browser to preview; serve the folder to host.
 
 | Section | `id` | Theme | What lives there |
 |---|---|---|---|
-| Hero | `#top` | dark | Headline, CTAs, event photo, stats |
-| About | `#what` | light | What the alliance is and isn't |
+| Hero | `#top` | dark | Headline, CTAs, event photo |
+| **Meet-ups** | `#meetups` | light | First-time facts, next-dates note, city cards, Luma follow, live calendar embed |
 | Format | `#format` | dark | Talk format, cities, audience, topics |
-| **Meet-ups** | `#meetups` | light | City cards, Luma follow, live calendar embed |
+| About | `#what` | light | What the alliance is and isn't |
 | Members | `#members` | dark | Member organization logos |
 | Hosts | `#hosts` | light | Host logos |
 | Talks | `#talks` | dark | Past talk cards → YouTube. Hidden (`hidden` attribute) until the first recording is posted |

@@ -4,7 +4,8 @@
 The Luma iframe lower in the section is already self-updating. This script keeps the
 *cards* above it honest: when a city's next event is on Luma, its card flips to
 "Registration open" with the real date and a Register button; when no upcoming event
-exists, it falls back to "Date coming soon".
+exists, it falls back to a compact resting card ("Date coming soon" or "Venue TBD",
+with no date block or button; the note above the grid covers the dates).
 
 Only two blocks inside a card are touched: the status pill and everything from
 <div class="when"> onward. The venue paragraph, the city name, and the card's position
@@ -181,32 +182,20 @@ def event_id(ev):
     return m.group(0) if m else None
 
 
-# The second line of a resting card's date block. It lives once, on the grid
-# (<div class="cities" data-resting-note="...">), so the page's own ended-event
-# script and this sync write the same words. Edit it there, not here.
-RESTING_NOTE = re.compile(r'<div class="cities"[^>]*\bdata-resting-note="([^"]*)"')
-FALLBACK_NOTE = "Next dates are announced on Luma first"
-
-
-def render(city, ev, venue_tbd=False, note=FALLBACK_NOTE):
+def render(city, ev, venue_tbd=False):
     """Return (opening_tag, status_span, tail) for a card.
 
-    With no upcoming event the card falls back to its resting state, which depends on
-    whether a venue is secured: "Venue TBD" for cities still looking for space,
-    "Date coming soon" for cities that have a host.
+    With no upcoming event the card falls back to its compact resting state: status,
+    name and venue, and an empty tail (no date block, no button; the note above the
+    grid covers every resting city). The status depends on whether a venue is secured:
+    "Venue TBD" for cities still looking for space, "Date coming soon" for cities that
+    have a host. index.html's ended-event script produces the same markup.
     """
     if not ev:
         resting = ('<span class="status"><span class="dot"></span>Venue TBD</span>'
                    if venue_tbd else
                    '<span class="status soon"><span class="dot"></span>Date coming soon</span>')
-        return (
-            '<div class="city" data-city="%s">' % city,
-            resting,
-            '<div class="when"><strong>Next date TBA</strong>%s</div>\n'
-            '        <div class="acts">\n'
-            '          <a class="btn btn-ghost btn-sm" href="%s" target="_blank" rel="noopener">Follow on Luma →</a>\n'
-            '        </div>' % ("<br>" + note if note else "", CALENDAR),
-        )
+        return ('<div class="city" data-city="%s">' % city, resting, "")
     url, eid = event_url(ev), event_id(ev)
     # data-ends lets the page retire the card by itself once the event is over (see index.html).
     ends = event_end(ev).astimezone(city_zone(ev, city)).isoformat(timespec="seconds")
@@ -226,7 +215,7 @@ CARD = re.compile(
     r'(<div class="city[^"]*" data-city="(?P<city>[^"]+)"[^>]*>)\s*\n'
     r'\s*(?P<status><span class="status[^>]*>.*?</span>)\s*\n'
     r'(?P<middle>.*?)'
-    r'(?P<tail><div class="when">.*?</div>\s*\n\s*<div class="acts">.*?</div>)\s*\n\s*</div>',
+    r'(?P<tail><div class="when">.*?</div>\s*\n\s*<div class="acts">.*?</div>)?\s*\n\s*</div>',
     re.S,
 )
 
@@ -242,6 +231,8 @@ def keep_blurb(old_tail, new_tail):
     run overwrote descriptions like "Speakers to be announced" with the generic line.
     A new event, or a card falling back to its resting state, still gets the fresh text.
     """
+    if not old_tail or not new_tail:
+        return new_tail
     old_href, new_href = REGISTER_HREF.search(old_tail), REGISTER_HREF.search(new_tail)
     old_blurb = WHEN_BLURB.search(old_tail)
     if not (old_href and new_href and old_blurb) or old_href.group(1) != new_href.group(1):
@@ -252,20 +243,17 @@ def keep_blurb(old_tail, new_tail):
 def apply(html, upcoming):
     """Rewrite the cards. Returns (html, cities changed, cities that have a card)."""
     changed, seen = [], []
-    found = RESTING_NOTE.search(html)
-    if found:
-        note = found.group(1)
-    else:
-        note = FALLBACK_NOTE
-        print("WARNING: no data-resting-note on <div class=\"cities\">; resting cards say %r." % note)
 
     def sub(m):
         city = m.group("city")
         seen.append(city)
         middle = m.group("middle").rstrip()
-        opening, status, tail = render(city, upcoming.get(city), venue_tbd='class="tbd"' in middle, note=note)
+        opening, status, tail = render(city, upcoming.get(city), venue_tbd='class="tbd"' in middle)
         tail = keep_blurb(m.group("tail"), tail)
-        new = "%s\n        %s\n%s\n        %s\n      </div>" % (opening, status, middle, tail)
+        if tail:
+            new = "%s\n        %s\n%s\n        %s\n      </div>" % (opening, status, middle, tail)
+        else:
+            new = "%s\n        %s\n%s\n      </div>" % (opening, status, middle)
         if new != m.group(0):
             changed.append(city)
         return new

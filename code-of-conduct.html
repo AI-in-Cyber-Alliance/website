@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
 <title>Code of Conduct — AI Cyber Alliance</title>
 <meta name="description" content="The AI Cyber Alliance Code of Conduct — a community-first, welcoming, vendor-neutral space for technical talks on AI, security, and open source.">
 
@@ -56,8 +57,8 @@ h1{font-family:var(--font-display);font-weight:600;font-size:52px;line-height:1.
 
 /* ---- nav (matches index.html) ---- */
 .nav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(10px);border-bottom:1px solid rgba(239,239,239,.12)}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:16px;padding-bottom:16px}
-.brand{display:flex;align-items:center;text-decoration:none}
+.nav-inner{display:flex;align-items:center;gap:20px;padding-top:16px;padding-bottom:16px}
+.brand{display:flex;align-items:center;text-decoration:none;margin-right:auto}
 .brand .logo-img{height:40px;width:auto;display:block;filter:var(--logo-filter)}
 .nav-links{display:flex;align-items:center;gap:26px;font-size:14px}
 .nav-links a{text-decoration:none;color:var(--offwhite)}
@@ -66,7 +67,9 @@ h1{font-family:var(--font-display);font-weight:600;font-size:52px;line-height:1.
 .btn-sm{padding:9px 18px;font-weight:500;font-size:14px;border-radius:8px}
 .btn-primary{background:var(--blue);color:var(--charcoal)}
 .btn-primary:hover{box-shadow:0 6px 22px -6px rgba(237,88,245,.62)}
-.nav-links a.btn-primary,.nav-links a.btn-primary:hover{color:var(--charcoal)}
+.nav-cta{border:1.5px solid var(--pink);white-space:nowrap}
+.nav-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;background:transparent;color:var(--offwhite);border:1px solid rgba(239,239,239,.3);border-radius:8px;cursor:pointer}
+.nav-toggle:hover{border-color:var(--magenta)}
 
 /* ---- doc header ---- */
 .doc-hero{background:#232122;border-bottom:1px solid var(--line)}
@@ -117,18 +120,27 @@ h1{font-family:var(--font-display);font-weight:600;font-size:52px;line-height:1.
 .footer .fbrand span{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.04em;color:var(--ink-2)}
 .footer .fbrand .sep{color:var(--pink)}   /* the page ends on the palette, not grey */
 .footer nav{display:flex;gap:22px;font-size:13px;font-family:var(--font-mono)}
-.footer nav a{color:var(--blue);text-decoration:none}
+.footer nav a{display:inline-block;padding:12px 0;margin:-12px 0;color:var(--blue);text-decoration:none}
 .footer nav a:hover{color:var(--magenta);text-decoration:underline}
 
 /* ---- responsive ---- */
 @media (max-width:860px){
   h1{font-size:38px}
   .doc h2{font-size:23px}
-  .nav-links{gap:14px;font-size:13px;flex-wrap:wrap;justify-content:flex-end;row-gap:6px}   /* same as index.html */
+  .nav-inner{flex-wrap:wrap;gap:10px 12px}   /* same as index.html */
+  .nav-links{gap:14px;font-size:13px;flex-wrap:wrap;justify-content:flex-end;row-gap:6px}
   .nav-links a{white-space:nowrap}
-  .nav-inner{flex-wrap:wrap;row-gap:10px}
+  .js .nav-toggle{display:inline-flex}
+  .js .nav-links{display:none;order:3;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;font-size:15px;border-top:1px solid rgba(239,239,239,.12);margin-top:6px;padding-top:4px}
+  .js .nav.open .nav-links{display:flex}
+  .js .nav-links a{padding:12px 0}
   .doc-hero .wrap{padding-top:40px;padding-bottom:40px}
   .doc{padding-top:44px;padding-bottom:56px}
+}
+@media (max-width:480px){
+  .wrap{padding-left:20px;padding-right:20px}
+  .brand .logo-img{height:28px}
+  .nav-cta{padding:8px 12px;font-size:13px}
 }
 </style>
 </head>
@@ -141,13 +153,16 @@ h1{font-family:var(--font-display);font-weight:600;font-size:52px;line-height:1.
     <a class="brand" href="index.html" aria-label="AI Cyber Alliance — home">
       <img class="logo-img" src="assets/aca-logo-black.png" alt="AI Cyber Alliance">
     </a>
-    <nav class="nav-links">
-      <a href="index.html#what">About</a>
+    <nav class="nav-links" id="nav-links" aria-label="Site">
       <a href="index.html#format">Format</a>
+      <a href="index.html#what">About</a>
       <a href="index.html#members">Members</a>
       <a href="https://forms.gle/Mjvq269JVTRWcZjv8" target="_blank" rel="noopener">Propose a talk</a>
-      <a class="btn btn-sm btn-primary" href="index.html#meetups">Find a meet-up</a>
     </nav>
+    <a class="btn btn-sm btn-primary nav-cta" href="index.html#meetups">Find a meet-up</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
   </div>
 </header>
 
@@ -275,5 +290,16 @@ h1{font-family:var(--font-display);font-weight:600;font-size:52px;line-height:1.
   </div>
 </footer>
 
+<script>
+// Phone menu (same as index.html): the button shows and hides the nav links.
+(function(){
+  var nav = document.querySelector('.nav'), btn = nav && nav.querySelector('.nav-toggle');
+  if (!btn) return;
+  function set(open){ nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); }
+  btn.addEventListener('click', function(){ set(!nav.classList.contains('open')); });
+  nav.querySelectorAll('.nav-links a').forEach(function(a){ a.addEventListener('click', function(){ set(false); }); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); btn.focus(); } });
+})();
+</script>
 </body>
 </html>
