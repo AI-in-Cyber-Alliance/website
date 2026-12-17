@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
 <title>AI Cyber Alliance — community-led events for AI &amp; security</title>
 <meta name="description" content="A community-led, vendor-neutral group sharing hands-on experience using AI, software, and dedicated humans to make cyber faster and more intelligent.">
 
@@ -98,16 +99,18 @@ h2{font-family:var(--font-display);font-weight:600;font-size:37px;line-height:1.
 
 /* ---- nav (always charcoal) ---- */
 .nav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(10px);border-bottom:1px solid rgba(239,239,239,.12)}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:16px;padding-bottom:16px}
-.brand{display:flex;align-items:center;text-decoration:none}
+.nav-inner{display:flex;align-items:center;gap:20px;padding-top:16px;padding-bottom:16px}
+.brand{display:flex;align-items:center;text-decoration:none;margin-right:auto}
 .brand .logo-img{height:40px;width:auto;display:block;filter:var(--logo-filter)}   /* Off White logo on charcoal */
 .nav-links{display:flex;align-items:center;gap:26px;font-size:14px}
 .nav-links a{text-decoration:none;color:var(--offwhite)}
 .nav-links a:hover{color:var(--magenta)}          /* hover = magenta */
 .nav-links a.active{color:var(--blue)}             /* active = cloud blue */
-/* nav CTA — charcoal text (override the white nav-link color) + Pulse Pink edge */
-.nav-links a.btn-primary{color:var(--on-blue);border:1.5px solid var(--pink)}
-.nav-links a.btn-primary:hover{color:var(--on-blue);background:var(--blue);border-color:var(--pink)}
+/* nav CTA — Pulse Pink edge, like the hero's main action */
+.nav-cta{border:1.5px solid var(--pink);white-space:nowrap}
+/* phone menu button; shown below 860px (see responsive) */
+.nav-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;background:transparent;color:var(--offwhite);border:1px solid rgba(239,239,239,.3);border-radius:8px;cursor:pointer}
+.nav-toggle:hover{border-color:var(--magenta)}
 .btn{border-radius:9px;text-decoration:none;font-weight:600;font-size:15px;padding:14px 26px;display:inline-block;transition:box-shadow .18s ease,border-color .18s ease,background .18s ease}
 .btn-sm{padding:9px 18px;font-weight:500;font-size:14px;border-radius:8px}
 .btn-primary{background:var(--blue);color:var(--on-blue)}
@@ -121,6 +124,8 @@ h2{font-family:var(--font-display);font-weight:600;font-size:37px;line-height:1.
 /* ---- sections ---- */
 .section{border-bottom:1px solid var(--line)}
 .pad{padding-top:80px;padding-bottom:80px}
+.pad-sm{padding-top:64px;padding-bottom:64px}   /* thank-you strip: lighter than a full section */
+.pad-lg{padding-top:88px;padding-bottom:88px}   /* closing call to action */
 
 /* ---- hero ---- */
 .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:52px;align-items:center;padding-top:82px;padding-bottom:74px}
@@ -141,18 +146,20 @@ h2{font-family:var(--font-display);font-weight:600;font-size:37px;line-height:1.
 strong{color:var(--ink)}
 
 /* ---- format ---- */
-.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:36px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
 .stat-card{padding:24px;background:var(--card);border:1px solid var(--line);border-radius:12px;transition:border-color .18s ease}
 .stat-card:hover{border-color:var(--pink)}   /* dark-card hover = Pulse Pink (poster tie-in) */
 .stat-card .big{font-family:var(--font-display);font-size:22px;font-weight:600;color:var(--pink);margin-bottom:6px}   /* event highlights = pink */
 .stat-card .sub{font-size:13px;color:var(--ink-2);line-height:1.5}
-.formats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:48px}
+.formats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px;align-items:start}
 .format-card{padding:24px;background:var(--card);border:1px solid var(--line);border-radius:12px;transition:border-color .18s ease}
 .format-card:hover{border-color:var(--pink)}
 .format-card .big{font-family:var(--font-display);font-size:20px;font-weight:600;color:var(--pink);margin:0 0 4px}
 .format-card .dur{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-3);margin-bottom:12px}
 .format-card p{font-size:13.5px;color:var(--ink-2);line-height:1.6;margin:0 0 12px}
-.format-card ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink-2);line-height:1.6}
+.format-card ul{margin:10px 0 0;padding-left:18px;font-size:13px;color:var(--ink-2);line-height:1.6}
+.agenda summary{display:inline-block;padding:6px 0;cursor:pointer;font-size:13px;font-weight:500;color:var(--link)}
+.agenda summary:hover{text-decoration:underline;text-underline-offset:3px}
 .format-card .byod{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3);line-height:1.55}
 .format-card .byod strong{color:var(--ink-2)}
 .chips{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
@@ -169,7 +176,7 @@ strong{color:var(--ink)}
 .member{padding:44px 30px;background:var(--card);border:1px solid var(--line);border-radius:16px;text-align:center;transition:border-color .18s ease;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .member:hover{border-color:var(--pink)}
 .member .logo{font-family:var(--font-display);font-weight:700;font-size:32px;color:var(--ink);letter-spacing:-.02em}
-.member .mlogo{width:auto;max-width:100%;display:block}   /* member logo art, height set per logo */
+.member .mlogo{width:auto;max-width:100%;object-fit:contain;display:block}   /* member logo art, height set per logo */
 .member .role{font-size:12px;color:var(--pink);margin-top:10px;font-family:var(--font-mono)}   /* community metadata = pink */
 .member.open{background:rgba(234,164,164,.10);border:1.5px dashed var(--pink);text-decoration:none}
 .member.open:hover{border-color:var(--magenta)}
@@ -183,19 +190,23 @@ strong{color:var(--ink)}
 .host .hlogo{width:auto;max-width:100%;object-fit:contain;object-position:center;display:block}   /* trimmed logo art, height set per logo */
 
 /* ---- meet-ups (light) ---- */
-.meet-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.meet-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px 48px;margin-bottom:32px}
 .meet-head .lead{margin-top:14px;font-size:16px}
-.meet-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}
-.meet-actions .hint{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-3);margin-top:8px;letter-spacing:.02em}
-.first-time{list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 28px;margin:-8px 0 32px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--ink-2)}
+.meet-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;max-width:420px}
+.meet-actions .hint{flex-basis:100%;width:0;min-width:100%;margin:0;font-family:var(--font-mono);font-size:12.5px;color:var(--ink-3);letter-spacing:.02em}
+.first-time{list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 28px;margin:0 0 32px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .first-time li{margin:0}
 .first-time strong{color:var(--ink);font-weight:600}
 .first-time .q{font-family:var(--font-display);font-weight:600;font-size:15px;color:var(--ink)}
-.cities{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cities-note{margin:0 0 14px;font-family:var(--font-mono);font-size:13px;color:var(--ink-2)}
+.cities{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
 .city{display:flex;flex-direction:column;padding:26px 26px 24px;background:var(--card);border:1px solid var(--line);border-radius:14px;transition:border-color .18s ease,box-shadow .18s ease}
 .city:hover{border-color:var(--pink)}
 .city.live{border-color:rgba(131,156,248,.7);box-shadow:0 14px 34px -24px rgba(131,156,248,.9)}   /* Cloud Blue = a registerable event */
 .city.live:hover{border-color:var(--blue)}
+.city:not(.live):not(.open){padding:20px 22px}                 /* between events: status, city, venue only */
+.city:not(.live):not(.open) .status{margin-bottom:12px}
+.city:not(.live):not(.open) .name{font-size:21px}
 .status{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:20px;margin-bottom:16px;background:rgba(43,41,42,.06);color:var(--ink-3);border:1px solid var(--line)}
 .status .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
 .status.open{background:rgba(131,156,248,.18);color:#3E50B5;border-color:rgba(131,156,248,.5)}   /* registration open = Cloud Blue */
@@ -205,15 +216,15 @@ strong{color:var(--ink)}
 .city .venue .tbd{color:var(--pink-deep);font-family:var(--font-mono);font-size:12.5px}
 .city .when{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-family:var(--font-mono);font-size:12.5px;color:var(--ink-3);line-height:1.6}
 .city .when strong{color:var(--ink);font-weight:600}
-.city .acts{margin-top:auto;padding-top:20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.city .acts .more{font-size:13px;color:var(--link);text-decoration:none;font-weight:500}
+.city .acts{padding-top:20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.city .acts .more,.city .venue .more{display:inline-block;padding:12px 0;margin:-12px 0;font-size:13px;color:var(--link);text-decoration:none;font-weight:500}
 .city .acts .more:hover{color:var(--magenta);text-decoration:underline}
 .city .acts .btn-sm{padding:9px 16px}
 .city.open{background:rgba(234,164,164,.10);border:1.5px dashed var(--pink)}   /* same treatment as "[ your logo here ]" */
 .city.open .name{color:var(--pink-deep)}
 .city.open .cands{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
 .city.open .cands span{font-family:var(--font-mono);font-size:12px;padding:4px 9px;border-radius:5px;background:#FFFFFF;border:1px solid rgba(234,164,164,.5);color:var(--pink-deep)}
-.cal-embed{margin-top:44px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cal-embed{margin-top:32px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .cal-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 22px;border-bottom:1px solid var(--line)}
 .cal-head .k{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--eyebrow)}
 .cal-head .k .dot{color:var(--magenta);margin-right:6px}
@@ -243,7 +254,7 @@ strong{color:var(--ink)}
 .icard p{font-size:13.5px;color:rgba(239,239,239,.66);line-height:1.6;margin:0 0 18px}
 .icard a{font-size:13.5px;color:var(--blue);text-decoration:none;font-weight:500}
 .icard a:hover{color:var(--magenta);text-decoration:underline}   /* hover = magenta + underline */
-.dark-sec .cta-row{margin-top:42px}
+.dark-sec .cta-row{margin-top:32px}
 
 /* ---- footer ---- */
 .footer{background:#211F20;color:var(--ink-2)}
@@ -253,26 +264,42 @@ strong{color:var(--ink)}
 .footer .fbrand span{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.04em;color:var(--ink-2)}
 .footer .fbrand .sep{color:var(--pink)}   /* the page ends on the palette, not grey */
 .footer nav{display:flex;gap:22px;font-size:13px;font-family:var(--font-mono)}
-.footer nav a{color:var(--blue);text-decoration:none}
+.footer nav a{display:inline-block;padding:12px 0;margin:-12px 0;color:var(--blue);text-decoration:none}
 .footer nav a:hover{color:var(--magenta);text-decoration:underline}
 
 /* ---- responsive ---- */
 @media (max-width:1040px){
   .cities{grid-template-columns:1fr 1fr}
+  .meet-head{grid-template-columns:1fr;align-items:start}
 }
 @media (max-width:860px){
   h1{font-size:38px}
   h2{font-size:29px}
+  .nav-inner{flex-wrap:wrap;gap:10px 12px}
   .nav-links{gap:14px;font-size:13px;flex-wrap:wrap;justify-content:flex-end;row-gap:6px}
   .nav-links a{white-space:nowrap}
-  .nav-inner{flex-wrap:wrap;row-gap:10px}
+  /* with JS: links fold behind the menu button; logo + main action stay on one row */
+  .js .nav-toggle{display:inline-flex}
+  .js .nav-links{display:none;order:3;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;font-size:15px;border-top:1px solid rgba(239,239,239,.12);margin-top:6px;padding-top:4px}
+  .js .nav.open .nav-links{display:flex}
+  .js .nav-links a{padding:12px 0}
   .footer nav{flex-wrap:wrap;gap:10px 22px}
   .hero-grid,.split,.cols-2{grid-template-columns:1fr;gap:32px}
   .grid-4{grid-template-columns:1fr 1fr}
   .formats{grid-template-columns:1fr}
-  .grid-3,.cards-3,.cities{grid-template-columns:1fr}
+  .cards-3,.cities{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:1fr 1fr;gap:12px}
+  .member{padding:28px 16px}
+  .host{min-width:140px;padding:20px}
   .cal-embed iframe{height:340px}
   .pad{padding-top:56px;padding-bottom:56px}
+  .pad-sm{padding-top:48px;padding-bottom:48px}
+  .pad-lg{padding-top:64px;padding-bottom:64px}
+}
+@media (max-width:480px){
+  .wrap{padding-left:20px;padding-right:20px}
+  .brand .logo-img{height:28px}
+  .nav-cta{padding:8px 12px;font-size:13px}
 }
 </style>
 </head>
@@ -286,13 +313,16 @@ strong{color:var(--ink)}
     <a class="brand" href="#top" aria-label="AI Cyber Alliance — home">
       <img class="logo-img" src="assets/aca-logo-black.png" alt="AI Cyber Alliance">
     </a>
-    <nav class="nav-links">
-      <a href="#what">About</a>
+    <nav class="nav-links" id="nav-links" aria-label="Site">
       <a href="#format">Format</a>
+      <a href="#what">About</a>
       <a href="#members">Members</a>
       <a href="https://forms.gle/Mjvq269JVTRWcZjv8" target="_blank" rel="noopener">Propose a talk</a>
-      <a class="btn btn-sm btn-primary" href="#meetups">Find a meet-up</a>
     </nav>
+    <a class="btn btn-sm btn-primary nav-cta" href="#meetups">Find a meet-up</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
   </div>
 </header>
 
@@ -311,102 +341,6 @@ strong{color:var(--ink)}
     </div>
     <div class="figure">
       <div class="ph"><img src="assets/event-photo.jpg" alt="AI Cyber Alliance meetup — the community gathered around a live technical demo"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ABOUT (light) ============ -->
-<section id="what" class="section light">
-  <div class="wrap pad split">
-    <div>
-      <div class="eyebrow">What this is</div>
-      <h2>A space for technical communities — not a stage for sales.</h2>
-    </div>
-    <div>
-      <p>AI is reshaping attacks, software, and security operations faster than any single organization can keep pace with.</p>
-      <p>The <strong>AI Cyber Alliance</strong> brings together engineers, researchers, practitioners, and open-source maintainers working at the intersection of AI, cybersecurity, and cloud native technologies.</p>
-      <p>Our goal is simple: create a space where technical communities can share ideas, learn from one another, and build meaningful connections. We welcome real-world case studies, open source project stories, production learnings, research, and live demonstrations.</p>
-      <div class="callout"><p>We're <strong>community-first</strong>. We value talks that are educational, practical, and experience-driven — and we're not interested in product pitches or marketing presentations.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ FORMAT (dark) ============ -->
-<section id="format" class="section">
-  <div class="wrap pad">
-    <div class="eyebrow">Event format</div>
-    <h2 style="margin-bottom:38px">What happens at a meet-up</h2>
-    <div class="grid-4">
-      <div class="stat-card"><div class="big">2 × 20 min</div><div class="sub">Two focused technical talks</div></div>
-      <div class="stat-card"><div class="big">Q&amp;A</div><div class="sub">Real questions from the room</div></div>
-      <div class="stat-card"><div class="big">Network</div><div class="sub">Time to meet each other</div></div>
-      <div class="stat-card"><div class="big">Hosted</div><div class="sub">By startups &amp; tech companies</div></div>
-    </div>
-    <h3 class="subhead">MEETING FORMATS</h3>
-    <div class="formats">
-      <div class="format-card">
-        <h4 class="big">Talk night</h4>
-        <div class="dur">~2 hours · no laptop needed</div>
-        <p>Our standard evening: two focused technical talks, Q&amp;A, and time to meet each other.</p>
-      </div>
-      <div class="format-card">
-        <h4 class="big">Talk + hands-on lab</h4>
-        <div class="dur">~2 hours · bring your device</div>
-        <p>A split session: one presentation, then one guided hands-on lab.</p>
-        <div class="byod"><strong>Bring your own device:</strong> a laptop with the environment set up in advance, or use the browser-based sandbox link shared before the event.</div>
-      </div>
-      <div class="format-card">
-        <h4 class="big">Full workshop</h4>
-        <div class="dur">90–120 min · bring your device</div>
-        <p>Two presenters: a lead instructor and a facilitator working the room. Slides stay under 20% of the time.</p>
-        <ul>
-          <li>Welcome &amp; setup check</li>
-          <li>Guided foundation &amp; micro-demo</li>
-          <li>Hands-on build in 2–3 milestones</li>
-          <li>Debrief &amp; attendee showcase</li>
-          <li>Wrap-up, Q&amp;A &amp; resources</li>
-        </ul>
-        <div class="byod"><strong>Bring your own device:</strong> a laptop with a pre-configured environment, or a cloud sandbox link provided beforehand. Open to developers and practitioners at all experience levels.</div>
-      </div>
-    </div>
-    <div class="chips" style="margin-bottom:48px">
-      <span class="label">Cities:</span>
-      <span class="chip">Austin</span>
-      <span class="chip">Boston</span>
-      <span class="chip">SF / Bay Area</span>
-      <span class="chip">Washington DC</span>
-    </div>
-    <div class="cols-2">
-      <div>
-        <h3 class="subhead">WHO'S IN THE ROOM</h3>
-        <div class="tags">
-          <span class="tag">Security engineers</span>
-          <span class="tag">Platform engineers</span>
-          <span class="tag">SREs</span>
-          <span class="tag">Software engineers</span>
-          <span class="tag">Open source contributors</span>
-          <span class="tag">AI/ML engineers</span>
-          <span class="tag">Security researchers</span>
-          <span class="tag">Technical leaders</span>
-          <span class="tag">Founders</span>
-          <span class="tag">CISOs</span>
-        </div>
-      </div>
-      <div>
-        <h3 class="subhead">TALKS WE LOVE</h3>
-        <div class="tags">
-          <span class="tag acc">AI security</span>
-          <span class="tag acc">Cybersecurity</span>
-          <span class="tag acc">Open source</span>
-          <span class="tag acc">Cloud Native security</span>
-          <span class="tag acc">Kubernetes security</span>
-          <span class="tag acc">Platform engineering</span>
-          <span class="tag acc">DevSecOps</span>
-          <span class="tag acc">Detection engineering</span>
-          <span class="tag acc">Threat intelligence</span>
-          <span class="tag acc">Research deep dives</span>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -433,11 +367,9 @@ strong{color:var(--ink)}
         <p class="lead">Every event is on Luma. <strong>Follow the calendar once</strong> to hear about all of them, or register for a specific meet-up below. Don't see your city? Help us start it.</p>
       </div>
       <div class="meet-actions">
-        <div>
-          <a class="btn btn-primary btn-glow" href="https://luma.com/aicyberalliance?utm_source=website" target="_blank" rel="noopener">Follow on Luma →</a>
-          <div class="hint">Free Luma account. One tap if you already have one.</div>
-        </div>
+        <a class="btn btn-primary btn-glow" href="https://luma.com/aicyberalliance?utm_source=website" target="_blank" rel="noopener">Follow on Luma →</a>
         <a class="btn btn-ghost btn-sm" href="https://forms.gle/Mjvq269JVTRWcZjv8" target="_blank" rel="noopener">Speak at one</a>
+        <p class="hint">Free Luma account. One tap if you already have one.</p>
       </div>
     </div>
 
@@ -449,7 +381,10 @@ strong{color:var(--ink)}
       <li><strong>Food &amp; drinks</strong> provided</li>
     </ul>
 
-    <div class="cities" data-resting-note="2027 dates will be posted shortly">
+    <!-- EDIT: the next-dates note for every city that has no event on Luma yet. -->
+    <p class="cities-note">2027 dates will be posted shortly.</p>
+
+    <div class="cities">
 
       <!-- AUSTIN — chapter running; between events. EDIT: when the next event is on Luma, switch this card to the
            "Registration open" template (class "city live", status open, date line, event URL + data-luma-event-id). -->
@@ -457,10 +392,6 @@ strong{color:var(--ink)}
         <span class="status soon"><span class="dot"></span>Date coming soon</span>
         <h3 class="name">Austin</h3>
         <p class="venue">Austin Community College · Rio Grande Campus<br>Center for Government and Civic Service, 1218 West Ave</p>
-        <div class="when"><strong>Next date TBA</strong><br>2027 dates will be posted shortly</div>
-        <div class="acts">
-          <a class="btn btn-ghost btn-sm" href="https://luma.com/aicyberalliance?utm_source=website" target="_blank" rel="noopener">Follow on Luma →</a>
-        </div>
       </div>
 
       <!-- SF BAY AREA — venue secured. Status, date and buttons are kept in step with Luma by scripts/sync_events.py. -->
@@ -480,10 +411,6 @@ strong{color:var(--ink)}
         <span class="status soon"><span class="dot"></span>Date coming soon</span>
         <h3 class="name">Washington DC</h3>
         <p class="venue">JTEK Data Solutions · 8229 Boone Blvd<br>Tysons, VA</p>
-        <div class="when"><strong>Next date TBA</strong><br>2027 dates will be posted shortly</div>
-        <div class="acts">
-          <a class="btn btn-ghost btn-sm" href="https://luma.com/aicyberalliance?utm_source=website" target="_blank" rel="noopener">Follow on Luma →</a>
-        </div>
       </div>
 
       <!-- BOSTON — next event to be announced -->
@@ -491,10 +418,6 @@ strong{color:var(--ink)}
         <span class="status soon"><span class="dot"></span>Date coming soon</span>
         <h3 class="name">Boston</h3>
         <p class="venue"><span class="tbd">Venue to be announced</span></p>
-        <div class="when"><strong>Next date TBA</strong><br>2027 dates will be posted shortly</div>
-        <div class="acts">
-          <a class="btn btn-ghost btn-sm" href="https://luma.com/aicyberalliance?utm_source=website" target="_blank" rel="noopener">Follow on Luma →</a>
-        </div>
       </div>
 
       <!-- SAN FRANCISCO — venue TBD -->
@@ -502,21 +425,16 @@ strong{color:var(--ink)}
         <span class="status"><span class="dot"></span>Venue TBD</span>
         <h3 class="name">San Francisco</h3>
         <p class="venue"><span class="tbd">Venue TBD</span><br>Have space for 50–70? <a class="more" href="https://docs.google.com/forms/d/e/1FAIpQLSfZF3G4AfSoCuAK0vVwZnNinjJtrq1DSPBQqOhtVkXWKuuRHA/viewform" target="_blank" rel="noopener">Host us</a></p>
-        <div class="when"><strong>Next date TBA</strong><br>2027 dates will be posted shortly</div>
-        <div class="acts">
-          <a class="btn btn-ghost btn-sm" href="https://luma.com/aicyberalliance?utm_source=website" target="_blank" rel="noopener">Follow on Luma →</a>
-        </div>
       </div>
 
       <!-- TEMPLATE: city — copy one of the three blocks below into the grid above the "Your city" card.
+           Cities between events show only status, name and venue; the date note above the grid speaks for all of them.
 
       (a) Venue TBD:
       <div class="city">
         <span class="status"><span class="dot"></span>Venue TBD</span>
         <h3 class="name">CITY</h3>
         <p class="venue"><span class="tbd">Venue TBD</span><br>Have space for 50–70? <a class="more" href="https://docs.google.com/forms/d/e/1FAIpQLSfZF3G4AfSoCuAK0vVwZnNinjJtrq1DSPBQqOhtVkXWKuuRHA/viewform" target="_blank" rel="noopener">Host us</a></p>
-        <div class="when"><strong>Next date TBA</strong><br>2027 dates will be posted shortly</div>
-        <div class="acts"><a class="btn btn-ghost btn-sm" href="https://luma.com/aicyberalliance?utm_source=website" target="_blank" rel="noopener">Follow on Luma →</a></div>
       </div>
 
       (b) Venue secured, date pending:
@@ -524,8 +442,6 @@ strong{color:var(--ink)}
         <span class="status soon"><span class="dot"></span>Date coming soon</span>
         <h3 class="name">CITY</h3>
         <p class="venue">VENUE NAME<br>Hosted by HOST</p>
-        <div class="when"><strong>Next date TBA</strong><br>2027 dates will be posted shortly</div>
-        <div class="acts"><a class="btn btn-ghost btn-sm" href="https://luma.com/aicyberalliance?utm_source=website" target="_blank" rel="noopener">Follow on Luma →</a></div>
       </div>
 
       (c) Registration open (event exists on Luma; ID from the event's Manage → More → Embed).
@@ -571,12 +487,111 @@ strong{color:var(--ink)}
   </div>
 </section>
 
+<!-- ============ FORMAT (dark) ============ -->
+<section id="format" class="section">
+  <div class="wrap pad">
+    <div class="eyebrow">Event format</div>
+    <h2 style="margin-bottom:32px">What happens at a meet-up</h2>
+    <div class="grid-4">
+      <div class="stat-card"><div class="big">2 × 20 min</div><div class="sub">Two focused technical talks</div></div>
+      <div class="stat-card"><div class="big">Q&amp;A</div><div class="sub">Real questions from the room</div></div>
+      <div class="stat-card"><div class="big">Network</div><div class="sub">Time to meet each other</div></div>
+      <div class="stat-card"><div class="big">Hosted</div><div class="sub">By startups &amp; tech companies</div></div>
+    </div>
+    <h3 class="subhead">MEETING FORMATS</h3>
+    <div class="formats">
+      <div class="format-card">
+        <h4 class="big">Talk night</h4>
+        <div class="dur">~2 hours · no laptop needed</div>
+        <p>Our standard evening: two focused technical talks, Q&amp;A, and time to meet each other.</p>
+      </div>
+      <div class="format-card">
+        <h4 class="big">Talk + hands-on lab</h4>
+        <div class="dur">~2 hours · bring your device</div>
+        <p>A split session: one presentation, then one guided hands-on lab.</p>
+        <div class="byod"><strong>Bring your own device:</strong> a laptop with the environment set up in advance, or use the browser-based sandbox link shared before the event.</div>
+      </div>
+      <div class="format-card">
+        <h4 class="big">Full workshop</h4>
+        <div class="dur">90–120 min · bring your device</div>
+        <p>Two presenters: a lead instructor and a facilitator working the room. Slides stay under 20% of the time.</p>
+        <details class="agenda">
+          <summary>See the workshop agenda</summary>
+          <ul>
+          <li>Welcome &amp; setup check</li>
+          <li>Guided foundation &amp; micro-demo</li>
+          <li>Hands-on build in 2–3 milestones</li>
+          <li>Debrief &amp; attendee showcase</li>
+          <li>Wrap-up, Q&amp;A &amp; resources</li>
+          </ul>
+        </details>
+        <div class="byod"><strong>Bring your own device:</strong> a laptop with a pre-configured environment, or a cloud sandbox link provided beforehand. Open to developers and practitioners at all experience levels.</div>
+      </div>
+    </div>
+    <div class="chips" style="margin-bottom:32px">
+      <span class="label">Cities:</span>
+      <span class="chip">Austin</span>
+      <span class="chip">Boston</span>
+      <span class="chip">SF / Bay Area</span>
+      <span class="chip">Washington DC</span>
+    </div>
+    <div class="cols-2">
+      <div>
+        <h3 class="subhead">WHO'S IN THE ROOM</h3>
+        <div class="tags">
+          <span class="tag">Security engineers</span>
+          <span class="tag">Platform engineers</span>
+          <span class="tag">SREs</span>
+          <span class="tag">Software engineers</span>
+          <span class="tag">Open source contributors</span>
+          <span class="tag">AI/ML engineers</span>
+          <span class="tag">Security researchers</span>
+          <span class="tag">Technical leaders</span>
+          <span class="tag">Founders</span>
+          <span class="tag">CISOs</span>
+        </div>
+      </div>
+      <div>
+        <h3 class="subhead">TALKS WE LOVE</h3>
+        <div class="tags">
+          <span class="tag acc">AI security</span>
+          <span class="tag acc">Cybersecurity</span>
+          <span class="tag acc">Open source</span>
+          <span class="tag acc">Cloud Native security</span>
+          <span class="tag acc">Kubernetes security</span>
+          <span class="tag acc">Platform engineering</span>
+          <span class="tag acc">DevSecOps</span>
+          <span class="tag acc">Detection engineering</span>
+          <span class="tag acc">Threat intelligence</span>
+          <span class="tag acc">Research deep dives</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT (light) ============ -->
+<section id="what" class="section light">
+  <div class="wrap pad split">
+    <div>
+      <div class="eyebrow">What this is</div>
+      <h2>A space for technical communities — not a stage for sales.</h2>
+    </div>
+    <div>
+      <p>AI is reshaping attacks, software, and security operations faster than any single organization can keep pace with.</p>
+      <p>The <strong>AI Cyber Alliance</strong> brings together engineers, researchers, practitioners, and open-source maintainers working at the intersection of AI, cybersecurity, and cloud native technologies.</p>
+      <p>Our goal is simple: create a space where technical communities can share ideas, learn from one another, and build meaningful connections. We welcome real-world case studies, open source project stories, production learnings, research, and live demonstrations.</p>
+      <div class="callout"><p>We're <strong>community-first</strong>. We value talks that are educational, practical, and experience-driven — and we're not interested in product pitches or marketing presentations.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ MEMBERS (dark) ============ -->
 <section id="members" class="section">
   <div class="wrap pad">
     <div class="eyebrow">The alliance</div>
     <h2 style="margin-bottom:8px">Member organizations</h2>
-    <p style="font-size:15px;color:var(--ink-2);margin:0 0 40px;max-width:640px">Founded by DeepTempo, the AI Cyber Alliance is now supported by a growing group of organizations: equal peers who put in the work to make these events happen. Interested in joining? <a href="https://github.com/AI-in-Cyber-Alliance/website/issues/new?template=add-organization.yml" target="_blank" rel="noopener">Request a listing on GitHub</a>.</p>
+    <p style="font-size:15px;color:var(--ink-2);margin:0 0 32px;max-width:640px">Founded by DeepTempo, the AI Cyber Alliance is now supported by a growing group of organizations: equal peers who put in the work to make these events happen. Interested in joining? <a href="https://github.com/AI-in-Cyber-Alliance/website/issues/new?template=add-organization.yml" target="_blank" rel="noopener">Request a listing on GitHub</a>.</p>
     <div class="grid-3">
       <div class="member"><a href="https://github.com/Vigil-SOC/vigil" target="_blank" rel="noopener"><img class="mlogo" src="assets/member-vigil.png" alt="Vigil" style="height:50px"></a></div>
       <div class="member"><a href="https://www.deeptempo.ai/" target="_blank" rel="noopener"><img class="mlogo" src="assets/member-deeptempo.png" alt="DeepTempo" style="height:40px"></a></div>
@@ -593,9 +608,9 @@ strong{color:var(--ink)}
 
 <!-- ============ HOSTS (light) ============ -->
 <section id="hosts" class="section light">
-  <div class="wrap" style="padding-top:66px;padding-bottom:66px">
+  <div class="wrap pad-sm">
     <div class="eyebrow">With gratitude</div>
-    <h2 style="font-size:27px;margin-bottom:28px">Thank you to our hosts</h2>
+    <h2 style="font-size:27px;margin-bottom:24px">Thank you to our hosts</h2>
     <div class="hosts">
       <div class="host"><a href="https://www.snowflake.com/en/" target="_blank" rel="noopener"><img class="hlogo" src="assets/host-snowflake.png" alt="Snowflake" style="height:34px"></a></div>
       <div class="host"><a href="https://jtekds.com/" target="_blank" rel="noopener"><img class="hlogo" src="assets/host-jtek-data.png" alt="JTEK Data" style="height:38px"></a></div>
@@ -649,8 +664,8 @@ strong{color:var(--ink)}
 
 <!-- ============ GET INVOLVED (dark) ============ -->
 <section id="start" class="dark-sec">
-  <div class="wrap" style="padding-top:86px;padding-bottom:86px">
-    <div class="center" style="margin-bottom:46px">
+  <div class="wrap pad-lg">
+    <div class="center" style="margin-bottom:32px">
       <div class="eyebrow">Get involved</div>
       <h2 style="font-size:42px;margin:0 auto;max-width:640px">Speak. Host. Join the alliance.</h2>
     </div>
@@ -715,13 +730,21 @@ window.addEventListener('message', function(e){
   if (f) f.style.height = Math.min(Math.max(h, 260), 760) + 'px';
 });
 
-// Ended events: a live card whose data-ends time has passed drops back to its resting state,
+// Phone menu: the button shows and hides the nav links; picking a link closes it.
+(function(){
+  var nav = document.querySelector('.nav'), btn = nav && nav.querySelector('.nav-toggle');
+  if (!btn) return;
+  function set(open){ nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); }
+  btn.addEventListener('click', function(){ set(!nav.classList.contains('open')); });
+  nav.querySelectorAll('.nav-links a').forEach(function(a){ a.addEventListener('click', function(){ set(false); }); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); btn.focus(); } });
+})();
+
+// Ended events: a live card whose data-ends time has passed drops back to its compact resting state,
 // the same markup scripts/sync_events.py writes, so the page is right before the sync PR lands.
 (function(){
   var grid = document.querySelector('.cities');
   if (!grid) return;
-  var note = grid.getAttribute('data-resting-note') || '';
-  var calendar = 'https://luma.com/aicyberalliance?utm_source=website';   // CALENDAR in sync_events.py
   var now = Date.now();
   grid.querySelectorAll('.city.live[data-ends]').forEach(function(card){
     var ends = Date.parse(card.getAttribute('data-ends'));
@@ -734,19 +757,7 @@ window.addEventListener('message', function(e){
       status.innerHTML = '<span class="dot"></span>';
       status.appendChild(document.createTextNode(tbd ? 'Venue TBD' : 'Date coming soon'));
     }
-    var when = card.querySelector('.when');
-    if (when) {
-      when.innerHTML = '<strong>Next date TBA</strong>';
-      if (note) { when.appendChild(document.createElement('br')); when.appendChild(document.createTextNode(note)); }
-    }
-    var acts = card.querySelector('.acts');
-    if (acts) {
-      acts.innerHTML = '';
-      var a = document.createElement('a');
-      a.className = 'btn btn-ghost btn-sm'; a.href = calendar; a.target = '_blank'; a.rel = 'noopener';
-      a.textContent = 'Follow on Luma →';
-      acts.appendChild(a);
-    }
+    card.querySelectorAll('.when, .acts').forEach(function(el){ el.parentNode.removeChild(el); });
   });
 })();
 
