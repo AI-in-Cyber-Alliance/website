@@ -39,7 +39,7 @@ package manager. Open it in any browser to preview; serve the folder to host.
 | **Meet-ups** | `#meetups` | light | City cards, Luma follow, live calendar embed |
 | Members | `#members` | dark | Member organization logos |
 | Hosts | `#hosts` | light | Host logos |
-| Talks | `#talks` | dark | Past talk cards → YouTube |
+| Talks | `#talks` | dark | Past talk cards → YouTube. Hidden (`hidden` attribute) until the first recording is posted |
 | Get involved | `#start` | dark | Speak / Host / Join |
 
 Large sections alternate charcoal and off-white via `class="section light"`.
