@@ -158,11 +158,6 @@ strong{color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
 .chips .label{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-3);margin-right:4px}
 .chip{padding:8px 15px;background:var(--card);border:1px solid var(--line);border-radius:20px;font-size:13px;color:var(--ink-2)}
-.chip.on{background:var(--magenta);color:var(--charcoal);border-color:var(--magenta)}    /* magenta = selected / expanded state */
-.chip.more{font-family:var(--font-body);cursor:pointer}
-.chip.more:hover{border-color:var(--magenta)}          /* hover hint = magenta */
-.chip.extra{display:none}                              /* revealed by the "+ more" toggle */
-.chips.expanded .chip.extra{display:inline-block}
 .cols-2{display:grid;grid-template-columns:1fr 1fr;gap:44px}
 .subhead{font-size:13px;font-weight:600;color:var(--ink);margin:0 0 14px;font-family:var(--font-mono);letter-spacing:.05em}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
@@ -378,11 +373,8 @@ strong{color:var(--ink)}
       <span class="label">Cities:</span>
       <span class="chip">Austin</span>
       <span class="chip">Boston</span>
+      <span class="chip">SF / Bay Area</span>
       <span class="chip">Washington DC</span>
-      <span class="chip">Seattle</span>
-      <span class="chip extra">Bay Area</span>
-      <span class="chip extra">San Francisco</span>
-      <button class="chip more" type="button" aria-expanded="false">+ more</button>
     </div>
     <div class="cols-2">
       <div>
@@ -758,14 +750,6 @@ window.addEventListener('message', function(e){
   });
 })();
 
-// "+ more" cities toggle — Magenta marks the expanded state
-var moreChip = document.querySelector('.chip.more');
-if (moreChip) moreChip.addEventListener('click', function(){
-  var on = this.classList.toggle('on');
-  this.closest('.chips').classList.toggle('expanded', on);
-  this.setAttribute('aria-expanded', on);
-  this.textContent = on ? '− fewer' : '+ more';
-});
 </script>
 
 </body>
