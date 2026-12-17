@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Lightweight checks for pull requests. No dependencies beyond the standard library.
 
-  1. index.html and code-of-conduct.html parse with balanced tags.
+  1. index.html, code-of-conduct.html and labs/index.html parse with balanced tags.
   2. Every local href/src (assets/, #anchors, .html) resolves.
   3. Images in assets/ stay under the size cap.
   4. Nothing left at href="#" outside a known EDIT: placeholder.
@@ -13,7 +13,7 @@ import os, re, sys
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGES = ["index.html", "code-of-conduct.html"]
+PAGES = ["index.html", "code-of-conduct.html", "labs/index.html"]
 IMAGE_CAP = 120 * 1024          # bytes; hero photo is exempt below
 IMAGE_EXEMPT = {"event-photo.jpg"}
 VOID = {"meta", "link", "img", "br", "input", "hr", "source", "wbr"}
@@ -61,7 +61,7 @@ for page in PAGES:
                 errors.append(f"{page}:{line} anchor {ref} has no matching id")
             continue
         target = ref.split("#")[0].split("?")[0]
-        if not os.path.exists(os.path.join(ROOT, target)):
+        if not os.path.exists(os.path.normpath(os.path.join(ROOT, os.path.dirname(page), target))):
             errors.append(f"{page}:{line} local path not found: {ref}")
 
 # A live card without data-ends can never retire itself, so it would read

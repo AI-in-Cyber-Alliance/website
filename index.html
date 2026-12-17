@@ -61,8 +61,8 @@
   --logo-filter:brightness(0) invert(1);  /* black logo art -> Off White */
 
   --font-display:'Atkinson Hyperlegible Next',sans-serif;
-  --font-body:'Atkinson Hyperlegible Mono',ui-monospace,monospace;
-  --font-mono:'Atkinson Hyperlegible Mono',ui-monospace,monospace;
+  --font-body:'Atkinson Hyperlegible Next',system-ui,sans-serif;   /* prose */
+  --font-mono:'Atkinson Hyperlegible Mono',ui-monospace,monospace;   /* labels, dates, metadata */
 }
 
 /* light sections (off-white islands) — token overrides */
@@ -111,10 +111,10 @@ h2{font-family:var(--font-display);font-weight:600;font-size:37px;line-height:1.
 /* phone menu button; shown below 860px (see responsive) */
 .nav-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;background:transparent;color:var(--offwhite);border:1px solid rgba(239,239,239,.3);border-radius:8px;cursor:pointer}
 .nav-toggle:hover{border-color:var(--magenta)}
-.btn{border-radius:9px;text-decoration:none;font-weight:600;font-size:15px;padding:14px 26px;display:inline-block;transition:box-shadow .18s ease,border-color .18s ease,background .18s ease}
+.btn{border-radius:9px;text-decoration:none;font-weight:600;font-size:15px;padding:14px 26px;display:inline-block;transition:border-color .18s ease,background .18s ease}
 .btn-sm{padding:9px 18px;font-weight:500;font-size:14px;border-radius:8px}
 .btn-primary{background:var(--blue);color:var(--on-blue)}
-.btn-primary:hover{background:var(--blue);box-shadow:0 6px 22px -6px rgba(237,88,245,.62)}   /* subtle magenta glow, blue stays dominant */
+.btn-primary:hover{background:#9AAFFA}   /* a step lighter; no glow */
 /* the page's one main action — same Pulse Pink edge as the nav CTA */
 .btn-glow{border:1.5px solid var(--pink)}
 .btn-ghost{background:transparent;color:var(--ink);border:1px solid rgba(239,239,239,.5);font-weight:500}
@@ -162,9 +162,12 @@ strong{color:var(--ink)}
 .agenda summary:hover{text-decoration:underline;text-underline-offset:3px}
 .format-card .byod{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3);line-height:1.55}
 .format-card .byod strong{color:var(--ink-2)}
-.chips{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
-.chips .label{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-3);margin-right:4px}
-.chip{padding:8px 15px;background:var(--card);border:1px solid var(--line);border-radius:20px;font-size:13px;color:var(--ink-2)}
+.format-card .lab-link{display:inline-block;margin-top:12px;padding:8px 0;font-size:13.5px;font-weight:500;color:var(--link);text-decoration:none}
+.format-card .lab-link:hover{color:var(--magenta);text-decoration:underline;text-underline-offset:3px}
+.where{margin:0 0 32px;font-size:15px;line-height:1.6;color:var(--ink-2)}
+.where .label{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-right:10px}
+.where a{color:var(--link);text-decoration:none;font-weight:500;white-space:nowrap}
+.where a:hover{color:var(--magenta);text-decoration:underline}
 .cols-2{display:grid;grid-template-columns:1fr 1fr;gap:44px}
 .subhead{font-size:13px;font-weight:600;color:var(--ink);margin:0 0 14px;font-family:var(--font-mono);letter-spacing:.05em}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
@@ -199,10 +202,20 @@ strong{color:var(--ink)}
 .first-time strong{color:var(--ink);font-weight:600}
 .first-time .q{font-family:var(--font-display);font-weight:600;font-size:15px;color:var(--ink)}
 .cities-note{margin:0 0 14px;font-family:var(--font-mono);font-size:13px;color:var(--ink-2)}
+.between{display:none;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;margin:0 0 16px;padding:20px 24px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.between p{margin:0;max-width:640px;font-size:15px;line-height:1.6;color:var(--ink-2)}
+/* nothing registerable: one follow statement, the cities as a tight list */
+#meetups:not(:has(.city.live)) .cities-note{display:none}
+#meetups:not(:has(.city.live)) .between{display:flex}
+#meetups:not(:has(.city.live)) .cities{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+#meetups:not(:has(.city.live)) .city:not(.open){padding:16px 18px}
+#meetups:not(:has(.city.live)) .city:not(.open) .status{margin-bottom:10px}
+#meetups:not(:has(.city.live)) .city:not(.open) .name{font-size:19px;margin-bottom:4px}
+#meetups:not(:has(.city.live)) .city.open{grid-column:1/-1}
 .cities{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
-.city{display:flex;flex-direction:column;padding:26px 26px 24px;background:var(--card);border:1px solid var(--line);border-radius:14px;transition:border-color .18s ease,box-shadow .18s ease}
+.city{display:flex;flex-direction:column;padding:26px 26px 24px;background:var(--card);border:1px solid var(--line);border-radius:14px;transition:border-color .18s ease}
 .city:hover{border-color:var(--pink)}
-.city.live{border-color:rgba(131,156,248,.7);box-shadow:0 14px 34px -24px rgba(131,156,248,.9)}   /* Cloud Blue = a registerable event */
+.city.live{border-color:rgba(131,156,248,.7);border-width:1.5px}   /* Cloud Blue = a registerable event */
 .city.live:hover{border-color:var(--blue)}
 .city:not(.live):not(.open){padding:20px 22px}                 /* between events: status, city, venue only */
 .city:not(.live):not(.open) .status{margin-bottom:12px}
@@ -224,11 +237,9 @@ strong{color:var(--ink)}
 .city.open .name{color:var(--pink-deep)}
 .city.open .cands{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
 .city.open .cands span{font-family:var(--font-mono);font-size:12px;padding:4px 9px;border-radius:5px;background:#FFFFFF;border:1px solid rgba(234,164,164,.5);color:var(--pink-deep)}
-.cal-embed{margin-top:32px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.cal-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 22px;border-bottom:1px solid var(--line)}
-.cal-head .k{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--eyebrow)}
-.cal-head .k .dot{color:var(--magenta);margin-right:6px}
-.cal-embed iframe{display:block;width:100%;height:360px;border:0;background:#FFFFFF}   /* fits ~2 events; the resize script below grows it when there are more */
+.all-events{margin:24px 0 0;font-size:14px}
+.all-events a{display:inline-block;padding:10px 0;color:var(--link);text-decoration:none;font-weight:500}
+.all-events a:hover{color:var(--magenta);text-decoration:underline;text-underline-offset:3px}
 
 /* ---- talks ---- */
 .talks-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:32px;flex-wrap:wrap;gap:16px}
@@ -247,14 +258,15 @@ strong{color:var(--ink)}
 /* ---- get involved (dark CTA island) ---- */
 .dark-sec{background:#232122;color:var(--ink)}
 .center{text-align:center}
-.cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1000px;margin:0 auto}
-.icard{padding:32px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:15px;transition:border-color .18s ease}
+.involve{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px;max-width:1000px;margin:0 auto}
+.igroup{display:flex;flex-direction:column;gap:16px}
+.glabel{margin:0;font-family:var(--font-mono);font-size:12.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.icard{flex:1;padding:28px 32px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:15px;transition:border-color .18s ease}
 .icard:hover{border-color:rgba(234,164,164,.55)}
 .icard .h{font-size:18px;font-weight:600;margin:0 0 8px;color:var(--pink)}   /* card headlines = Pulse Pink */
 .icard p{font-size:13.5px;color:rgba(239,239,239,.66);line-height:1.6;margin:0 0 18px}
-.icard a{font-size:13.5px;color:var(--blue);text-decoration:none;font-weight:500}
+.icard a{display:inline-block;margin-right:20px;padding:6px 0;font-size:13.5px;color:var(--blue);text-decoration:none;font-weight:500}
 .icard a:hover{color:var(--magenta);text-decoration:underline}   /* hover = magenta + underline */
-.dark-sec .cta-row{margin-top:32px}
 
 /* ---- footer ---- */
 .footer{background:#211F20;color:var(--ink-2)}
@@ -287,11 +299,11 @@ strong{color:var(--ink)}
   .hero-grid,.split,.cols-2{grid-template-columns:1fr;gap:32px}
   .grid-4{grid-template-columns:1fr 1fr}
   .formats{grid-template-columns:1fr}
-  .cards-3,.cities{grid-template-columns:1fr}
+  .cities{grid-template-columns:1fr}
+  .involve{grid-template-columns:1fr}
   .grid-3{grid-template-columns:1fr 1fr;gap:12px}
   .member{padding:28px 16px}
   .host{min-width:140px;padding:20px}
-  .cal-embed iframe{height:340px}
   .pad{padding-top:56px;padding-bottom:56px}
   .pad-sm{padding-top:48px;padding-bottom:48px}
   .pad-lg{padding-top:64px;padding-bottom:64px}
@@ -355,7 +367,7 @@ strong{color:var(--ink)}
       status soon  -> venue known, date not yet on Luma. Button follows the calendar.
       status (none)-> venue TBD. Button follows the calendar.
   • Luma event IDs: on the event's Manage page -> More -> Embed. Event page URL works as the href fallback.
-  • The iframe at the bottom is Luma's calendar embed; it updates itself. Snippet: Luma -> calendar -> Settings -> Embed.
+  • scripts/sync_events.py keeps the cards in step with Luma (daily workflow, opens a PR).
   • Card order: registerable events first, then venue-secured cities, then TBD, then "Your city" last.
 -->
 <section id="meetups" class="section light">
@@ -381,8 +393,13 @@ strong{color:var(--ink)}
       <li><strong>Food &amp; drinks</strong> provided</li>
     </ul>
 
-    <!-- EDIT: the next-dates note for every city that has no event on Luma yet. -->
-    <p class="cities-note">2027 dates will be posted shortly.</p>
+    <!-- Shown when at least one card is "Registration open": a note for the cities between events. -->
+    <p class="cities-note">Other cities: next dates go up on Luma as soon as they're set.</p>
+    <!-- Shown instead when no card is "Registration open" (CSS :has, so it follows the sync script and the
+         ended-event script without extra code). -->
+    <div class="between">
+      <p><strong>No meet-up is open for registration right now.</strong> Follow the calendar on Luma and you'll get an email the moment the next date in any city goes up.</p>
+    </div>
 
     <div class="cities">
 
@@ -474,16 +491,7 @@ strong{color:var(--ink)}
 
     </div>
 
-    <!-- Luma calendar embed — self-updating list of upcoming events. Height starts at 360px (about two events) and grows
-         if Luma posts a height; see the resize listener at the bottom of the file. Raise the CSS value if it ever looks cramped.
-         EDIT: confirm the src in Luma -> calendar -> Settings -> Embed. -->
-    <div class="cal-embed">
-      <div class="cal-head">
-        <span class="k"><span class="dot">●</span>Live from the Luma calendar</span>
-        <a class="badge" href="https://luma.com/aicyberalliance?utm_source=website" target="_blank" rel="noopener">Open full calendar →</a>
-      </div>
-      <iframe src="https://luma.com/embed/calendar/cal-PWZSiCpJoPE914l/events?lt=light" title="AI Cyber Alliance upcoming events on Luma" loading="lazy" allowfullscreen></iframe>
-    </div>
+    <p class="all-events"><a href="https://luma.com/aicyberalliance?utm_source=website" target="_blank" rel="noopener">See every upcoming event on Luma ↗</a></p>
   </div>
 </section>
 
@@ -514,27 +522,22 @@ strong{color:var(--ink)}
       <div class="format-card">
         <h4 class="big">Full workshop</h4>
         <div class="dur">90–120 min · bring your device</div>
-        <p>Two presenters: a lead instructor and a facilitator working the room. Slides stay under 20% of the time.</p>
+        <p>Mostly hands-on: you build alongside an instructor, with a second person in the room to help when you get stuck.</p>
         <details class="agenda">
-          <summary>See the workshop agenda</summary>
+          <summary>What you'll do</summary>
           <ul>
-          <li>Welcome &amp; setup check</li>
-          <li>Guided foundation &amp; micro-demo</li>
-          <li>Hands-on build in 2–3 milestones</li>
-          <li>Debrief &amp; attendee showcase</li>
-          <li>Wrap-up, Q&amp;A &amp; resources</li>
+          <li>Check your setup works</li>
+          <li>Watch a short demo of the idea</li>
+          <li>Build it yourself in 2–3 steps</li>
+          <li>Show what you made, compare notes</li>
+          <li>Q&amp;A and where to go next</li>
           </ul>
         </details>
         <div class="byod"><strong>Bring your own device:</strong> a laptop with a pre-configured environment, or a cloud sandbox link provided beforehand. Open to developers and practitioners at all experience levels.</div>
+        <a class="lab-link" href="labs/index.html">Try a past lab: Agents Hunting Agents →</a>
       </div>
     </div>
-    <div class="chips" style="margin-bottom:32px">
-      <span class="label">Cities:</span>
-      <span class="chip">Austin</span>
-      <span class="chip">Boston</span>
-      <span class="chip">SF / Bay Area</span>
-      <span class="chip">Washington DC</span>
-    </div>
+    <p class="where"><span class="label">Running in</span>Austin, Boston, the SF Bay Area and Washington DC. <a href="#meetups">See the next dates ↑</a></p>
     <div class="cols-2">
       <div>
         <h3 class="subhead">WHO'S IN THE ROOM</h3>
@@ -669,26 +672,34 @@ strong{color:var(--ink)}
       <div class="eyebrow">Get involved</div>
       <h2 style="font-size:42px;margin:0 auto;max-width:640px">Speak. Host. Join the alliance.</h2>
     </div>
-    <div class="cards-3">
-      <div class="icard">
-        <h3 class="h">Propose a talk</h3>
-        <p>A 20-minute technical talk, Q&amp;A, slides shared in advance where possible. Educational and experience-driven.</p>
-        <a href="https://forms.gle/Mjvq269JVTRWcZjv8" target="_blank" rel="noopener">Submit a talk →</a>
+    <div class="involve">
+      <div class="igroup">
+        <h3 class="glabel">For you</h3>
+        <div class="icard">
+          <h4 class="h">Come to a meet-up</h4>
+          <p>Free and open to anyone. Follow the calendar to hear about every city, or join the conversation between events.</p>
+          <a href="https://luma.com/aicyberalliance?utm_source=website" target="_blank" rel="noopener">Follow on Luma →</a>
+          <a href="https://www.linkedin.com/groups/17875019/" target="_blank" rel="noopener">Join the LinkedIn group →</a>
+        </div>
+        <div class="icard">
+          <h4 class="h">Propose a talk</h4>
+          <p>A 20-minute technical talk, Q&amp;A, slides shared in advance where possible. Educational and experience-driven.</p>
+          <a href="https://forms.gle/Mjvq269JVTRWcZjv8" target="_blank" rel="noopener">Submit a talk →</a>
+        </div>
       </div>
-      <div class="icard">
-        <h3 class="h">Host an event</h3>
-        <p>Have space for 50–70 in one of our cities? Put your team in front of the community.</p>
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfZF3G4AfSoCuAK0vVwZnNinjJtrq1DSPBQqOhtVkXWKuuRHA/viewform" target="_blank" rel="noopener">Offer a venue →</a>
+      <div class="igroup">
+        <h3 class="glabel">For your organization</h3>
+        <div class="icard">
+          <h4 class="h">Host an event</h4>
+          <p>Have space for 50–70 in one of our cities? Put your team in front of the community.</p>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfZF3G4AfSoCuAK0vVwZnNinjJtrq1DSPBQqOhtVkXWKuuRHA/viewform" target="_blank" rel="noopener">Offer a venue →</a>
+        </div>
+        <div class="icard">
+          <h4 class="h">Join as a member</h4>
+          <p>Organizations that share our community-first values are welcome to join as equal peers.</p>
+          <a href="https://github.com/AI-in-Cyber-Alliance/website/issues/new?template=add-organization.yml" target="_blank" rel="noopener">Request a listing on GitHub →</a>
+        </div>
       </div>
-      <div class="icard">
-        <h3 class="h">Join as an organization</h3>
-        <p>Organizations that share our community-first values are welcome to join.</p>
-        <a href="https://github.com/AI-in-Cyber-Alliance/website/issues/new?template=add-organization.yml" target="_blank" rel="noopener">Request a listing on GitHub →</a>
-      </div>
-    </div>
-    <div class="cta-row" style="justify-content:center">
-      <a class="btn btn-primary" href="https://luma.com/aicyberalliance?utm_source=website" target="_blank" rel="noopener">Follow on Luma</a>
-      <a class="btn btn-ghost" href="https://www.linkedin.com/groups/17875019/" target="_blank" rel="noopener">Join the LinkedIn group</a>
     </div>
   </div>
 </section>
@@ -705,6 +716,7 @@ strong{color:var(--ink)}
     <nav>
       <a href="https://github.com/AI-in-Cyber-Alliance" target="_blank" rel="noopener">GitHub</a>
       <a href="code-of-conduct.html">Code of Conduct</a>
+      <a href="labs/index.html">Labs</a>
       <a href="https://luma.com/aicyberalliance?utm_source=website" target="_blank" rel="noopener">Calendar</a>
       <a href="https://www.linkedin.com/groups/17875019/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://www.youtube.com/@AICyberAlliance" target="_blank" rel="noopener">YouTube</a>
@@ -717,19 +729,6 @@ strong{color:var(--ink)}
 <script id="luma-checkout" src="https://embed.lu.ma/checkout-button.js"></script>
 
 <script>
-// Luma calendar embed: grow the iframe to fit its content when Luma reports a height.
-// If it never posts one, the CSS height above stands. Bounded so the page can't be hijacked.
-window.addEventListener('message', function(e){
-  if (e.origin !== 'https://luma.com' && e.origin !== 'https://lu.ma') return;
-  var d = e.data, h = null;
-  if (typeof d === 'number') h = d;
-  else if (d && typeof d === 'object') h = d.height || d.frameHeight || (d.payload && d.payload.height);
-  h = parseInt(h, 10);
-  if (!h || isNaN(h)) return;
-  var f = document.querySelector('.cal-embed iframe');
-  if (f) f.style.height = Math.min(Math.max(h, 260), 760) + 'px';
-});
-
 // Phone menu: the button shows and hides the nav links; picking a link closes it.
 (function(){
   var nav = document.querySelector('.nav'), btn = nav && nav.querySelector('.nav-toggle');

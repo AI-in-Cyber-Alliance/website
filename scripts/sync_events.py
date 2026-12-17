@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Update the meet-up city cards in index.html from the Luma calendar's iCal feed.
 
-The Luma iframe lower in the section is already self-updating. This script keeps the
-*cards* above it honest: when a city's next event is on Luma, its card flips to
+This script keeps the city cards honest: when a city's next event is on Luma, its card flips to
 "Registration open" with the real date and a Register button; when no upcoming event
 exists, it falls back to a compact resting card ("Date coming soon" or "Venue TBD",
 with no date block or button; the note above the grid covers the dates).
@@ -277,7 +276,7 @@ def main():
 
     listed = ", ".join("%s → %s" % (c, local_start(e, c).strftime("%b %d")) for c, e in sorted(upcoming.items()))
     print("Upcoming on Luma: %s" % (listed or "none"))
-    # Events the cards can't show. They still appear in the Luma embed, but nobody would
+    # Events the cards can't show. They are still on the Luma calendar, but nobody would
     # otherwise notice that a city's card never flips to "Registration open".
     for ev in unmatched:
         print("WARNING: no city matches %r (%s, %s). Add its words to CITY_TOKENS and CITY_TZ."

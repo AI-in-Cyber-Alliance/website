@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
 <title>Agents Hunting Agents — Lab Materials — AI Cyber Alliance</title>
 <meta name="description" content="Hands-on cyber hunting lab package for Agents Hunting Agents workshops, open for anyone to practice and teach cyber hunting techniques.">
 <link rel="icon" type="image/svg+xml" href="../assets/aca-signet-pink.svg">
@@ -23,8 +24,10 @@
   --ink-3:rgba(239,239,239,.60);
   --card:#343233;
   --line:rgba(239,239,239,.14);
+  --nav-bg:rgba(43,41,42,.86);
+  --logo-filter:brightness(0) invert(1);
   --font-display:'Atkinson Hyperlegible Next',sans-serif;
-  --font-body:'Atkinson Hyperlegible Mono',ui-monospace,monospace;
+  --font-body:'Atkinson Hyperlegible Next',system-ui,sans-serif;
   --font-mono:'Atkinson Hyperlegible Mono',ui-monospace,monospace;
 }
 *{box-sizing:border-box}
@@ -40,18 +43,31 @@ body{
 }
 ::selection{background:var(--magenta);color:var(--charcoal)}
 :focus-visible{outline:2px solid var(--magenta);outline-offset:3px;border-radius:3px}
-.header{
-  padding:32px 40px 16px;
-  display:flex;
-  justify-content:flex-end;
-  align-items:center;
-}
-.header .logo{
-  height:42px;
-  width:auto;
-  display:block;
-  filter:brightness(0) invert(1);
-}
+/* ---- nav (matches index.html) ---- */
+.nav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(10px);border-bottom:1px solid rgba(239,239,239,.12)}
+.nav-inner{max-width:1180px;margin:0 auto;padding:16px 32px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;text-decoration:none;margin-right:auto}
+.brand .logo-img{height:40px;width:auto;display:block;filter:var(--logo-filter)}
+.nav-links{display:flex;align-items:center;gap:26px;font-size:14px}
+.nav-links a{text-decoration:none;color:var(--offwhite)}
+.nav-links a:hover{color:var(--magenta)}
+.btn.btn-sm{padding:9px 18px;font-weight:500;font-size:14px;border-radius:8px}
+.btn.nav-cta{border:1.5px solid var(--pink);white-space:nowrap}
+.nav-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;background:transparent;color:var(--offwhite);border:1px solid rgba(239,239,239,.3);border-radius:8px;cursor:pointer}
+.nav-toggle:hover{border-color:var(--magenta)}
+/* ---- footer (matches index.html) ---- */
+.footer{background:#211F20;color:var(--ink-2)}
+.footer-inner{max-width:1180px;margin:0 auto;padding:38px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px}
+.footer .fbrand{display:flex;align-items:center;gap:11px}
+.footer .fbrand .logo-img{height:26px;width:auto;display:block;filter:var(--logo-filter)}
+.footer .fbrand span{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.04em;color:var(--ink-2)}
+.footer .fbrand .sep{color:var(--pink)}
+.footer nav{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13px;font-family:var(--font-mono)}
+.footer nav a{display:inline-block;padding:12px 0;margin:-12px 0;color:var(--blue);text-decoration:none}
+.footer nav a:hover{color:var(--magenta);text-decoration:underline}
+.slides-link{display:inline-block;margin-top:4px;padding:8px 0;font-size:14px;font-weight:500;color:var(--blue);text-decoration:none}
+.slides-link:hover{color:var(--magenta);text-decoration:underline;text-underline-offset:3px}
+.slides-note{font-size:13px;color:var(--ink-3);margin:0 0 24px}
 .wrap{
   max-width:860px;
   width:100%;
@@ -113,7 +129,7 @@ h1{
   display:inline-flex;
   align-items:center;
   gap:8px;
-  transition:box-shadow .18s ease,border-color .18s ease,background .18s ease;
+  transition:border-color .18s ease,background .18s ease;
 }
 .btn-primary{
   background:var(--blue);
@@ -121,8 +137,7 @@ h1{
   border:1.5px solid transparent;
 }
 .btn-primary:hover{
-  background:var(--blue);
-  box-shadow:0 6px 22px -6px rgba(237,88,245,.62);
+  background:#9AAFFA;
 }
 .note-callout{
   padding:22px 26px;
@@ -176,8 +191,18 @@ h1{
 .description-section li strong{
   color:var(--ink);
 }
+@media (max-width:860px){
+  .nav-inner{flex-wrap:wrap;gap:10px 12px}
+  .nav-links{gap:14px;font-size:13px;flex-wrap:wrap;justify-content:flex-end;row-gap:6px}
+  .js .nav-toggle{display:inline-flex}
+  .js .nav-links{display:none;order:3;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;font-size:15px;border-top:1px solid rgba(239,239,239,.12);margin-top:6px;padding-top:4px}
+  .js .nav.open .nav-links{display:flex}
+  .js .nav-links a{padding:12px 0}
+}
 @media (max-width: 600px) {
-  .header{padding:24px 20px 8px}
+  .nav-inner,.footer-inner{padding-left:20px;padding-right:20px}
+  .brand .logo-img{height:28px}
+  .nav-cta{padding:8px 12px;font-size:13px}
   .wrap{padding:20px 20px 60px}
   h1{font-size:36px}
   .download-card{flex-direction:column;align-items:flex-start}
@@ -186,8 +211,22 @@ h1{
 </head>
 <body>
 
-<header class="header">
-  <a href="../index.html" aria-label="AI Cyber Alliance — home"><img class="logo" src="../assets/aca-logo-black.png" alt="AI Cyber Alliance"></a>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html" aria-label="AI Cyber Alliance — home">
+      <img class="logo-img" src="../assets/aca-logo-black.png" alt="AI Cyber Alliance">
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Site">
+      <a href="../index.html#format">Format</a>
+      <a href="../index.html#what">About</a>
+      <a href="../index.html#members">Members</a>
+      <a href="https://forms.gle/Mjvq269JVTRWcZjv8" target="_blank" rel="noopener">Propose a talk</a>
+    </nav>
+    <a class="btn btn-sm btn-primary nav-cta" href="../index.html#meetups">Find a meet-up</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
 </header>
 
 <main class="wrap">
@@ -223,8 +262,41 @@ h1{
       <li><strong>Investigation Artifacts:</strong> Architecture diagrams, network maps, asset inventories, support tickets, and scenario briefings.</li>
       <li><strong>Timeline Correlation Tool:</strong> A standalone Python utility (<code>tools/timeline.py</code>) that parses and merges multi-format logs into chronological order with timezone-aware alignment.</li>
     </ul>
+    <h2>Workshop slides</h2>
+    <a class="slides-link" href="agents-hunting-agents.html">Open the slide deck: Reconstructing the Attack →</a>
+    <p class="slides-note">Exported presentation, 12 slides, in its own visual style.</p>
   </section>
 </main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="fbrand">
+      <img class="logo-img" src="../assets/aca-logo-black.png" alt="AI Cyber Alliance">
+      <span><span class="sep">·</span> community-led &amp; open source</span>
+    </div>
+    <nav aria-label="Footer">
+      <a href="https://github.com/AI-in-Cyber-Alliance" target="_blank" rel="noopener">GitHub</a>
+      <a href="../code-of-conduct.html">Code of Conduct</a>
+      <a href="index.html">Labs</a>
+      <a href="https://luma.com/aicyberalliance?utm_source=website" target="_blank" rel="noopener">Calendar</a>
+      <a href="https://www.linkedin.com/groups/17875019/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.youtube.com/@AICyberAlliance" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfZF3G4AfSoCuAK0vVwZnNinjJtrq1DSPBQqOhtVkXWKuuRHA/viewform" target="_blank" rel="noopener">Contact us</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+// Phone menu (same as index.html): the button shows and hides the nav links.
+(function(){
+  var nav = document.querySelector('.nav'), btn = nav && nav.querySelector('.nav-toggle');
+  if (!btn) return;
+  function set(open){ nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); }
+  btn.addEventListener('click', function(){ set(!nav.classList.contains('open')); });
+  nav.querySelectorAll('.nav-links a').forEach(function(a){ a.addEventListener('click', function(){ set(false); }); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); btn.focus(); } });
+})();
+</script>
 
 </body>
 </html>
